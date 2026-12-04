@@ -8,9 +8,10 @@ import { invalid, ApiProblem } from "./errors";
 import type { PreferencesDTO, CatalogDTO } from "@/lib/community-types";
 
 export async function catalog(): Promise<CatalogDTO> {
+  const [clock] = await database().$queryRaw<{ day: string }[]>`SELECT (clock_timestamp() AT TIME ZONE 'Asia/Shanghai')::date::text AS day`;
   const [interests, topics] = await Promise.all([
     database().interestTag.findMany({ where: { active: true }, select: { id: true, name: true }, orderBy: { id: "asc" } }),
-    database().topic.findMany({ where: { active: true }, select: { id: true, name: true, description: true }, orderBy: { id: "asc" } }),
+    database().topic.findMany({ where: { active: true, OR: [{ dailyTopic: null }, { id: `daily-${clock.day}` }] }, select: { id: true, name: true, description: true }, orderBy: { id: "asc" } }),
   ]);
   return { interests, topics };
 }

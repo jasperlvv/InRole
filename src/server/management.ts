@@ -56,7 +56,7 @@ export async function adminDashboard() {
     database().user.findMany({ take: 100, orderBy: { createdAt: "desc" }, select: { id: true, handle: true, status: true, role: true } }),
     database().moderationAction.findMany({ take: 50, orderBy: { createdAt: "desc" }, select: { id: true, action: true, targetType: true, targetId: true, reason: true, createdAt: true } }),
     database().person.findMany({ take: 100, orderBy: { id: "asc" }, select: { id: true, name: true, bio: true, active: true, primaryInterestId: true } }),
-    database().topic.findMany({ take: 100, orderBy: { id: "asc" }, select: { id: true, name: true, description: true, active: true } }),
+    database().topic.findMany({ where: { dailyTopic: null }, take: 100, orderBy: { id: "asc" }, select: { id: true, name: true, description: true, active: true } }),
   ]);
   return { requests, reports, users, audit, people, topics };
 }

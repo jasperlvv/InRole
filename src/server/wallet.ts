@@ -40,13 +40,13 @@ export async function spend(request: Request, target: { personId: string } | { p
       }
       const personId = "personId" in target ? target.personId : null, postId = "postId" in target ? target.postId : null;
       if (personId) await availablePerson(tx, personId);
-      if (postId && (await visiblePost(tx, postId, false, actor.userId)).authorId === actor.userId) throw new ApiProblem(409, "CONFLICT", "不能给自己的帖子赠送通宝。");
+      if (postId && (await visiblePost(tx, postId, false, actor.userId)).authorId === actor.userId) throw new ApiProblem(409, "CONFLICT", "不能给自己的帖子赠送元宝。");
       const record = await tx.writeRequest.create({ data: { userId: actor.userId, scope: "coins.spend.v1", key, payloadHash } });
       const [result] = await tx.$queryRaw<{ id: string }[]>`SELECT inrole.spend_coins(${actor.userId}::uuid,${personId}::varchar,${postId}::uuid,${BigInt(amount)},${record.id}::uuid) AS id`;
       await tx.writeRequest.update({ where: { id: record.id }, data: { status: "COMPLETED", resultId: result.id, resultType: "coin", completedAt: new Date() } });
       return result;
     });
-  } catch (error) { if (hasDatabaseCode(error, "P0002")) throw new ApiProblem(409, "CONFLICT", "通宝余额不足。"); throw error; }
+  } catch (error) { if (hasDatabaseCode(error, "P0002")) throw new ApiProblem(409, "CONFLICT", "元宝余额不足。"); throw error; }
 }
 export async function coinRankings(today: boolean) {
   const rows = await database().$queryRaw<{ id: string; name: string; amount: bigint }[]>`SELECT p.id,p.name,SUM(c.amount)::bigint AS amount FROM inrole.coin_operations c JOIN inrole.people p ON p.id=c."personId" JOIN inrole.interest_tags i ON i.id=p."primaryInterestId" WHERE c.kind='PERSON_TIP' AND p.active AND i.active AND (${!today} OR c."createdAt">=date_trunc('day',clock_timestamp() AT TIME ZONE 'Asia/Shanghai') AT TIME ZONE 'Asia/Shanghai') GROUP BY p.id,p.name ORDER BY amount DESC,p.id LIMIT 50`;

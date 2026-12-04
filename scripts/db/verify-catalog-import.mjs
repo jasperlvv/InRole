@@ -23,7 +23,7 @@ try {
   await migrate(direct); await permissions(direct);
 
   const catalog = JSON.parse(await fs.readFile(path.join(root, "prisma/catalog.json"), "utf8"));
-  const counts = async () => (await owner.query('SELECT (SELECT count(*)::integer FROM inrole.people) AS people, (SELECT count(*)::integer FROM inrole.interest_tags) AS interests, (SELECT count(*)::integer FROM inrole.topics) AS topics, (SELECT count(*)::integer FROM inrole.person_sources) AS sources, (SELECT count(*)::integer FROM inrole.person_interests) AS links')).rows[0];
+  const counts = async () => (await owner.query('SELECT (SELECT count(*)::integer FROM inrole.people) AS people, (SELECT count(*)::integer FROM inrole.interest_tags) AS interests, (SELECT count(*)::integer FROM inrole.topics WHERE id NOT IN (SELECT "topicId" FROM inrole.daily_topics)) AS topics, (SELECT count(*)::integer FROM inrole.person_sources) AS sources, (SELECT count(*)::integer FROM inrole.person_interests) AS links')).rows[0];
   const empty = { people: 0, interests: 0, topics: 0, sources: 0, links: 0 };
   assert.deepEqual(await counts(), empty, "临时库应当是空的");
 

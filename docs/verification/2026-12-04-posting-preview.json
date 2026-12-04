@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-04",
+  "base": "http://localhost:3110",
+  "results": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/live/wallet",
+      "status": 200
+    },
+    {
+      "route": "/live/daily",
+      "status": 200
+    },
+    {
+      "route": "/live/daily-admin",
+      "status": 200
+    },
+    {
+      "route": "/api/ready",
+      "status": 200
+    },
+    {
+      "route": "/live/draw",
+      "status": 404
+    },
+    {
+      "route": "/live/cards",
+      "status": 404
+    },
+    {
+      "route": "/live/rewards",
+      "status": 404
+    },
+    {
+      "route": "/api/v1/economy/draw",
+      "status": 404
+    },
+    {
+      "route": "/api/v1/economy/exchange",
+      "status": 404
+    },
+    {
+      "route": "/api/v1/economy/rewards",
+      "status": 404
+    }
+  ],
+  "daily": {
+    "day": "2026-12-04",
+    "title": "该不该把工作交给人工智能"
+  },
+  "browserVerified": false
+}

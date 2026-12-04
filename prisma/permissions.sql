@@ -28,6 +28,8 @@ BEGIN
   EXECUTE format('GRANT UPDATE ("displayName", bio, "onboardingCompletedAt", "authVersion", "updatedAt") ON inrole.app_users TO %I', app_role);
   EXECUTE format('GRANT INSERT ("userId", "updatedAt") ON inrole.wallets TO %I', app_role);
   EXECUTE format('GRANT EXECUTE ON FUNCTION inrole.claim_daily(uuid),inrole.spend_coins(uuid,varchar,uuid,bigint,uuid) TO %I', app_role);
+  EXECUTE format('GRANT EXECUTE ON FUNCTION inrole.topic_ranking(date),inrole.settle_daily_topic(uuid,date) TO %I', app_role);
+  EXECUTE format('GRANT INSERT,UPDATE ON inrole.daily_topics TO %I', app_role);
   EXECUTE format('GRANT EXECUTE ON FUNCTION inrole.admin_user_status(uuid,uuid,text) TO %I', app_role);
   EXECUTE format('GRANT EXECUTE ON FUNCTION inrole.erase_own_account(uuid,text),inrole.erasing_post(uuid) TO %I', app_role);
   EXECUTE format('GRANT INSERT,UPDATE ON inrole.people,inrole.topics,inrole.person_sources TO %I', app_role);

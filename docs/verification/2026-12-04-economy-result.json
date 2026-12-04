@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-04",
+  "runtime": "production Next.js; isolated PostgreSQL; two instances; restricted role",
+  "scenarios": 16,
+  "results": [
+    {
+      "name": "private resources, exact origin, parameter validation and admin isolation",
+      "passed": true
+    },
+    {
+      "name": "daily 20 copper and three permanent starter cards exactly once across instances",
+      "passed": true
+    },
+    {
+      "name": "concurrent exchange cannot overspend and same key cannot change amount",
+      "passed": true
+    },
+    {
+      "name": "seven-card guarantees, exact permanent/timed split, replay and ownership isolation",
+      "passed": true
+    },
+    {
+      "name": "incomplete pool and ledger failures roll back all charges and cards",
+      "passed": true
+    },
+    {
+      "name": "missing and expired cards cannot speak; valid cards authorize posts and comments",
+      "passed": true
+    },
+    {
+      "name": "activity derives from qualifying rows, duplicates capped, rewards claimed once",
+      "passed": true
+    },
+    {
+      "name": "role-fit is admin-only, audited, nonself and exact once per day",
+      "passed": true
+    },
+    {
+      "name": "secure sampling preserves batch shape; deterministic branch verifies permanent bonus",
+      "passed": true
+    },
+    {
+      "name": "comments and gifts count distinct targets and obey daily caps",
+      "passed": true
+    },
+    {
+      "name": "daily topics, unique-account heat and single settlement grant prizes",
+      "passed": true
+    },
+    {
+      "name": "admin edits current topics with audit and cannot rewrite settled history",
+      "passed": true
+    },
+    {
+      "name": "topic heat excludes self, banned participants and hidden posts before settlement",
+      "passed": true
+    },
+    {
+      "name": "restricted role cannot mint money, forge cards, rewrite draws or immutable ledger",
+      "passed": true
+    },
+    {
+      "name": "banned account cannot spend and closed accounts lose card authorization",
+      "passed": true
+    },
+    {
+      "name": "new pages serve production HTML without a UI automation claim",
+      "passed": true
+    }
+  ],
+  "browserVerified": false,
+  "deployed": false
+}

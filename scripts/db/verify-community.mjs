@@ -130,27 +130,27 @@ try {
     await call(first, "people/libai/review", { method: "DELETE", cookie: a.cookie, data: {} });
     assert.equal((await call(first, "people/libai/reviews")).data.count, 4);
   });
-  await scenario("concurrent daily claims across instances grant exactly ten for Beijing date", async () => {
+  await scenario("concurrent daily claims across instances grant exactly twenty for Beijing date", async () => {
     await Promise.all(Array.from({ length: 8 }, (_, i) => call(i % 2 ? first : second, "claim", { method: "POST", cookie: a.cookie, data: {} })));
-    assert.equal((await call(first, "wallet", { cookie: a.cookie })).data.balance, "10");
+    assert.equal((await call(first, "wallet", { cookie: a.cookie })).data.balance, "20");
     const grant = (await owner.query('SELECT count(*)::integer AS count,min("grantDay")::text AS day FROM inrole.coin_operations WHERE "actorId"=$1', [a.id])).rows[0]; assert.equal(grant.count, 1);
     assert.equal(grant.day, (await call(first, "wallet", { cookie: a.cookie })).data.day);
   });
-  await scenario("concurrent 8+8 spending from ten allows one success and preserves two", async () => {
-    const responses = await Promise.all([first, second].map(origin => fetch(origin + "/api/v1/community/people/libai/tip", { method: "POST", headers: { Origin: trustedOrigin, Cookie: a.cookie, "Content-Type": "application/json", "Idempotency-Key": randomUUID() }, body: JSON.stringify({ amount: 8 }) })));
+  await scenario("concurrent 18+18 spending from twenty allows one success and preserves two", async () => {
+    const responses = await Promise.all([first, second].map(origin => fetch(origin + "/api/v1/community/people/libai/tip", { method: "POST", headers: { Origin: trustedOrigin, Cookie: a.cookie, "Content-Type": "application/json", "Idempotency-Key": randomUUID() }, body: JSON.stringify({ amount: 18 }) })));
     assert.deepEqual(responses.map(r => r.status).sort(), [200, 409]);
     assert.equal((await call(first, "wallet", { cookie: a.cookie })).data.balance, "2");
-    assert.equal((await call(first, "coins/all")).data[0].amount, "8");
+    assert.equal((await call(first, "coins/all")).data[0].amount, "18");
   });
   await scenario("post gifts atomically transfer to real author, prevent self gifts and deduplicate retries", async () => {
     const key = randomUUID();
     const firstGift = await call(first, `posts/${otherPost.id}/gift`, { method: "POST", cookie: a.cookie, data: { amount: 2 }, key });
     const retry = await call(second, `posts/${otherPost.id}/gift`, { method: "POST", cookie: a.cookie, data: { amount: 2 }, key }); assert.equal(firstGift.data.id, retry.data.id);
     assert.equal((await call(first, "wallet", { cookie: a.cookie })).data.balance, "0");
-    assert.equal((await call(first, "wallet", { cookie: b.cookie })).data.balance, "12");
+    assert.equal((await call(first, "wallet", { cookie: b.cookie })).data.balance, "22");
     assert.equal((await call(first, `posts/${otherPost.id}`)).data.receivedCoins, "2");
     const wallet = (await call(first, "wallet", { cookie: b.cookie })).data;
-    assert.equal(wallet.totals.received, "2"); assert.equal(wallet.totals.grants, "10");
+    assert.equal(wallet.totals.received, "2"); assert.equal(wallet.totals.grants, "20");
     const own = (await call(first, "activity", { cookie: b.cookie })).data;
     assert.ok(own.postCards.some(row => row.id === otherPost.id)); assert.ok(own.likedPosts.some(row => row.id === post.id));
     await call(first, `posts/${otherPost.id}/gift`, { method: "POST", cookie: a.cookie, data: { amount: 1 }, key, status: 409 });
@@ -163,12 +163,12 @@ try {
     const key = randomUUID();
     await owner.query("CREATE FUNCTION inrole.test_ledger_failure() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.delta<0 THEN RAISE EXCEPTION 'Test-only ledger failure'; END IF; RETURN NEW; END $$; CREATE TRIGGER test_ledger_failure BEFORE INSERT ON inrole.coin_entries FOR EACH ROW EXECUTE FUNCTION inrole.test_ledger_failure()");
     await call(first, "people/newton/tip", { method: "POST", cookie: d.cookie, data: { amount: 1 }, key, status: 500 });
-    assert.equal((await call(first, "wallet", { cookie: d.cookie })).data.balance, "10");
+    assert.equal((await call(first, "wallet", { cookie: d.cookie })).data.balance, "20");
     assert.equal((await owner.query('SELECT count(*)::integer AS count FROM inrole.write_requests WHERE "userId"=$1 AND key=$2', [d.id, key])).rows[0].count, 0);
     assert.equal((await owner.query('SELECT count(*)::integer AS count FROM inrole.coin_operations WHERE "actorId"=$1 AND kind<>\'DAILY_GRANT\'', [d.id])).rows[0].count, 0);
     await owner.query("DROP TRIGGER test_ledger_failure ON inrole.coin_entries; DROP FUNCTION inrole.test_ledger_failure()");
     await call(second, "people/newton/tip", { method: "POST", cookie: d.cookie, data: { amount: 1 }, key });
-    assert.equal((await call(first, "wallet", { cookie: d.cookie })).data.balance, "9");
+    assert.equal((await call(first, "wallet", { cookie: d.cookie })).data.balance, "19");
     assert.equal((await call(first, "people/newton/coins")).data.total, "1");
   });
   await scenario("hot rankings deduplicate commenters and exclude self interactions and old activity", async () => {

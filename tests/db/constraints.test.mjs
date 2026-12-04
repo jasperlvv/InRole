@@ -86,11 +86,11 @@ test("wallets cannot become negative and ledger deltas cannot be zero", async ()
   await rejects('INSERT INTO inrole.coin_entries (id,"operationId","userId",delta) VALUES ($1,$2,$3,0)', [uuid(), operation, ids.a], "23514");
   await rejects('UPDATE inrole.coin_operations SET amount=20 WHERE id=$1', [operation], "23514");
 });
-test("daily grants are fixed at ten and unique by account and Beijing date", async () => {
+test("daily grants accept historical ten or current twenty and stay unique by Beijing date", async () => {
   const grant = 'INSERT INTO inrole.coin_operations (id,kind,"actorId",amount,"grantDay") VALUES ($1,\'DAILY_GRANT\',$2,$3,(now() AT TIME ZONE \'Asia/Shanghai\')::date)';
   await rejects(grant, [uuid(), ids.a, 9], "23514");
-  await db.query(grant, [uuid(), ids.a, 10]);
-  await rejects(grant, [uuid(), ids.a, 10], "23505");
+  await db.query(grant, [uuid(), ids.a, 20]);
+  await rejects(grant, [uuid(), ids.a, 20], "23505");
 });
 test("self gifts and invalid operation shapes are rejected", async () => {
   const request = uuid();

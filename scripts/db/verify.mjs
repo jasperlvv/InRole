@@ -38,10 +38,11 @@ try {
       (SELECT count(*)::int FROM pg_trigger WHERE tgrelid IN (SELECT oid FROM pg_class WHERE relnamespace='inrole'::regnamespace) AND NOT tgisinternal) AS triggers,
       (SELECT count(*)::int FROM inrole._prisma_migrations WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL) AS migrations`);
     catalog = result.rows[0];
-    assert.equal(catalog.tables, 32);
+    assert.equal(catalog.tables, 39);
     const migrationDirectories = (await fs.readdir(path.join(root, "prisma/migrations"), { withFileTypes: true })).filter(item => item.isDirectory());
     assert.equal(catalog.migrations, migrationDirectories.length);
     for (const { tablename } of (await client.query("SELECT tablename FROM pg_tables WHERE schemaname='inrole' AND tablename <> '_prisma_migrations'")).rows) {
+      if (["topics", "daily_topics"].includes(tablename)) continue; // System discussion seeds contain no user data.
       assert.equal((await client.query(`SELECT count(*)::int AS count FROM inrole.${pg.escapeIdentifier(tablename)}`)).rows[0].count, 0, `Expected empty ${tablename}`);
     }
   } finally { await client.end(); }

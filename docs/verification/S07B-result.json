@@ -1,15 +1,15 @@
 {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "postgres": "17.12",
   "schema": "inrole",
   "emptyDatabaseRebuilt": true,
   "repeatedDeployPassed": true,
   "catalog": {
-    "tables": 32,
-    "indexes": 90,
-    "checks": 34,
-    "triggers": 17,
-    "migrations": 9
+    "tables": 39,
+    "indexes": 106,
+    "checks": 48,
+    "triggers": 21,
+    "migrations": 11
   },
   "constraintsAndPrivilegesPassed": true,
   "prismaSchemaDrift": false,

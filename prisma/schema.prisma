@@ -115,6 +115,12 @@ model User {
   feedEvents            FeedEvent[]
   blockedUsers          UserBlock[]         @relation("BlockOwner")
   blockedBy             UserBlock[]         @relation("BlockTarget")
+  ingotWallet           IngotWallet?
+  economyEvents         EconomyEvent[]
+  cardDraws             CardDraw[]
+  cards                 CharacterCard[]
+  starterGrant          StarterGrant?
+  dailyPrizes           DailyPrize[]
 
   @@map("app_users")
   @@schema("inrole")
@@ -218,6 +224,7 @@ model Person {
   bio               String             @db.Text
   primaryInterestId String             @db.VarChar(64)
   active            Boolean            @default(true)
+  cardTier          String             @default("C") @db.VarChar(1)
   legacyAvatarPath  String?            @db.VarChar(255)
   avatarMediaId     String?            @db.Uuid
   createdAt         DateTime           @default(now()) @db.Timestamptz(3)
@@ -232,6 +239,7 @@ model Person {
   reviews           PersonReview[]
   coinOperations    CoinOperation[]
   approvedRequests  CharacterRequest[]
+  cards             CharacterCard[]
 
   @@index([active, name, id])
   @@index([primaryInterestId, active])
@@ -288,6 +296,7 @@ model Topic {
   createdAt   DateTime        @default(now()) @db.Timestamptz(3)
   posts       PostTopic[]
   interests   TopicInterest[]
+  dailyTopic  DailyTopic?
 
   @@map("topics")
   @@schema("inrole")
@@ -326,6 +335,7 @@ model Post {
   reports     ContentReport[]
   gifts       CoinOperation[]
   feedEvents  FeedEvent[]
+  dailyPrizes DailyPrize[]
 
   @@index([visibility, createdAt, id])
   @@index([authorId, visibility, createdAt, id])
@@ -642,5 +652,106 @@ model FeedEvent {
   @@index([userId, createdAt])
   @@index([createdAt])
   @@map("feed_events")
+  @@schema("inrole")
+}
+
+model IngotWallet {
+  userId    String   @id @db.Uuid
+  balance   BigInt   @default(0)
+  updatedAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@map("ingot_wallets")
+  @@schema("inrole")
+}
+
+model EconomyEvent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String   @db.Uuid
+  kind        String   @db.VarChar(32)
+  key         String   @db.VarChar(100)
+  copperDelta BigInt
+  ingotDelta  BigInt
+  metadata    Json     @default("{}")
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@unique([userId, kind, key])
+  @@index([userId, createdAt, id])
+  @@map("economy_events")
+  @@schema("inrole")
+}
+
+model StarterGrant {
+  userId    String   @id @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  @@map("starter_grants")
+  @@schema("inrole")
+}
+
+model CardDraw {
+  id          String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId      String          @db.Uuid
+  key         String          @db.VarChar(100)
+  activity    Int
+  sChance     Int
+  bonusChance Int
+  createdAt   DateTime        @default(now()) @db.Timestamptz(3)
+  user        User            @relation(fields: [userId], references: [id], onDelete: Restrict)
+  cards       CharacterCard[]
+  @@unique([userId, key])
+  @@index([userId, createdAt, id])
+  @@map("card_draws")
+  @@schema("inrole")
+}
+
+model CharacterCard {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @db.Uuid
+  personId  String    @db.VarChar(64)
+  tier      String    @db.VarChar(1)
+  source    String    @db.VarChar(20)
+  drawId    String?   @db.Uuid
+  position  Int?
+  expiresAt DateTime? @db.Timestamptz(3)
+  revoked   Boolean   @default(false)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  person    Person    @relation(fields: [personId], references: [id], onDelete: Restrict)
+  draw      CardDraw? @relation(fields: [drawId], references: [id], onDelete: Restrict)
+  @@unique([drawId, position])
+  @@index([userId, personId, expiresAt])
+  @@index([userId, createdAt, id])
+  @@map("character_cards")
+  @@schema("inrole")
+}
+
+model DailyTopic {
+  day         DateTime     @id @db.Date
+  topicId     String       @unique @db.VarChar(64)
+  title       String       @db.VarChar(60)
+  description String       @db.Text
+  sourceUrl   String?      @db.Text
+  settledAt   DateTime?    @db.Timestamptz(3)
+  topic       Topic        @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  prizes      DailyPrize[]
+  @@map("daily_topics")
+  @@schema("inrole")
+}
+
+model DailyPrize {
+  day       DateTime  @db.Date
+  userId    String    @db.Uuid
+  rank      Int
+  score     Int
+  copper    Int
+  ingots    Int
+  postId    String    @db.Uuid
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  topic     DailyTopic @relation(fields: [day], references: [day], onDelete: Restrict)
+  post      Post       @relation(fields: [postId], references: [id], onDelete: Restrict)
+  @@id([day, userId])
+  @@unique([day, rank])
+  @@map("daily_prizes")
   @@schema("inrole")
 }

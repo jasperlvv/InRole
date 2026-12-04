@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-04",
+  "database": "inrole_dev",
+  "migration": "20261204000100_economy_cards_topics",
+  "before": {
+    "app_users": 12,
+    "people": 22,
+    "posts": 21,
+    "comments": 63,
+    "post_likes": 7,
+    "wallets": 4,
+    "coin_operations": 14,
+    "coin_entries": 14,
+    "copper": "101"
+  },
+  "after": {
+    "app_users": 12,
+    "people": 22,
+    "posts": 21,
+    "comments": 63,
+    "post_likes": 7,
+    "wallets": 4,
+    "coin_operations": 14,
+    "coin_entries": 14,
+    "copper": "101"
+  },
+  "preserved": true
+}

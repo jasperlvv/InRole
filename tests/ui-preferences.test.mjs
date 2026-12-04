@@ -12,9 +12,9 @@ test("interface preferences recover from invalid JSON and reject unrecognized CS
   for (const legacyAccent of ["violet", "teal", "orange"]) assert.deepEqual(parseUIPreferences(JSON.stringify({ ...valid, accent: legacyAccent })), valid);
 });
 test("interface translation reorders interpolated labels while preserving author names and account handles", () => {
-  assert.equal(translateUI("已向宙斯投出 3 通宝，流水已记录。", "en"), "Sent 3 Tongbao to 宙斯. Transaction saved.");
-  assert.equal(translateUI("已向 @the_author 赠送 3 通宝，双方流水已更新。", "en"), "Sent 3 Tongbao to @the_author. Both wallets are updated.");
-  assert.equal(translateUI("给贴主 @the_author 赠送通宝，已收到 3 通宝", "en"), "Gift Tongbao to @the_author; 3 received");
+  assert.equal(translateUI("已向宙斯投出 3 元宝，流水已记录。", "en"), "Sent 3 Yuanbao to 宙斯. Transaction saved.");
+  assert.equal(translateUI("已向 @the_author 赠送 3 元宝，双方流水已更新。", "en"), "Sent 3 Yuanbao to @the_author. Both wallets are updated.");
+  assert.equal(translateUI("给贴主 @the_author 赠送元宝，已收到 3 元宝", "en"), "Gift Yuanbao to @the_author; 3 received");
   assert.equal(translateUI("欢迎入戏，@my_handle。今天想用谁的口吻说话？", "en"), "Welcome, @my_handle. Whose voice will you borrow today?");
   assert.equal(translateUI("关闭写一条开场白", "en"), "Close 写一条开场白");
   assert.equal(translateUI("设置", "zh"), "设置");

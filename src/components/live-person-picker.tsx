@@ -17,7 +17,7 @@ export function LivePersonPicker({ value, onChange, label = "本次扮演人物"
   disabled?: boolean;
 }) {
   const id = useId(), trigger = useRef<HTMLButtonElement>(null);
-  const [expanded, setExpanded] = useState(!value), [search, setSearch] = useState("");
+  const [expanded, setExpanded] = useState(false), [search, setSearch] = useState("");
   const [cursor, setCursor] = useState(""), [version, setVersion] = useState(0);
   const [items, setItems] = useState<PersonDTO[]>([]), [page, setPage] = useState<PageInfo>();
   const [loading, setLoading] = useState(true), [error, setError] = useState<unknown>(null);
@@ -66,7 +66,7 @@ export function LivePersonPicker({ value, onChange, label = "本次扮演人物"
       <div className={s.search}>
         <Icon name="search" size={19} />
         <label className="sr-only" htmlFor={`${id}-search`}>搜索扮演人物</label>
-        <input id={`${id}-search`} type="search" placeholder="搜索人物名字、别名或介绍" maxLength={80} value={search} disabled={disabled} onKeyDown={event => {
+        <input id={`${id}-search`} type="search" name="character-search" autoComplete="off" placeholder="搜索人物名字、别名或介绍…" maxLength={80} value={search} disabled={disabled} onKeyDown={event => {
           if (event.key === "Enter") event.preventDefault();
         }} onChange={event => {
           const next = event.target.value;

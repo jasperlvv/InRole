@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "scenarios": 12,
+  "results": [
+    {
+      "name": "legacy balances merge at their existing value, with immutable history and repeat safety",
+      "passed": true
+    },
+    {
+      "name": "retired pages and APIs are removed, not just hidden buttons",
+      "passed": true
+    },
+    {
+      "name": "new users receive twenty once without cards or a second currency wallet",
+      "passed": true
+    },
+    {
+      "name": "every available character can post and comment without ownership",
+      "passed": true
+    },
+    {
+      "name": "single-currency gifting stays atomic, idempotent and prevents overdrafts",
+      "passed": true
+    },
+    {
+      "name": "wallet and topic writes require account, exact origin and administrator authority",
+      "passed": true
+    },
+    {
+      "name": "daily heat retains unique accounts and excludes self, banned and hidden content",
+      "passed": true
+    },
+    {
+      "name": "topic prizes pay twenty, ten and five yuanbao only once across instances",
+      "passed": true
+    },
+    {
+      "name": "topic reward insert failure rolls back balances and settlement together",
+      "passed": true
+    },
+    {
+      "name": "topic administration remains audited and history cannot be rewritten",
+      "passed": true
+    },
+    {
+      "name": "retired database capabilities are revoked and normalized ledger balances reconcile",
+      "passed": true
+    },
+    {
+      "name": "production feed stays centered on posting with daily-topic and yuanbao pages",
+      "passed": true
+    }
+  ],
+  "browserVerified": false,
+  "deployed": false
+}

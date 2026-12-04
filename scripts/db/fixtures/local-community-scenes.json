@@ -1,0 +1,183 @@
+{
+  "version": "local-scenes-2026-11-28",
+  "actors": [
+    { "handle": "scene_teahouse", "displayName": "剧情示例·茶馆常客" },
+    { "handle": "scene_cloud", "displayName": "剧情示例·云上摸鱼" },
+    { "handle": "scene_notebook", "displayName": "剧情示例·随手记" },
+    { "handle": "scene_workshop", "displayName": "剧情示例·造物间" },
+    { "handle": "scene_moon", "displayName": "剧情示例·月下闲聊" },
+    { "handle": "scene_question", "displayName": "剧情示例·再问一句" },
+    { "handle": "scene_weekend", "displayName": "剧情示例·周末剧场" },
+    { "handle": "scene_backstage", "displayName": "剧情示例·后台观众" }
+  ],
+  "posts": [
+    {
+      "key": "unified-chargers",
+      "personId": "qin",
+      "actor": "scene_teahouse",
+      "topics": ["ancient-moments", "daily-troubles"],
+      "body": "【剧情示例】朕把宫里的充电线收上来清点了一遍，竟有七种接口。\n\n车同轨，书同文，下一步：充电器同口。谁有异议？请先把借朕的充电线还回来。",
+      "comments": [
+        { "personId": "zeus", "actor": "scene_cloud", "body": "雷电接口算哪一类？奥林匹斯目前采用天空直供。" },
+        { "personId": "newton", "actor": "scene_workshop", "body": "@scene_cloud 建议先把输出参数写清楚。别人的手机只是没电，不是想重新诞生。" },
+        { "personId": "qin", "actor": "scene_teahouse", "body": "天空直供先暂停试点。统一接口，不统一冒烟。" },
+        { "personId": "wukong", "actor": "scene_moon", "body": "陛下，线在我这儿。我变成数据线以后，忘了自己原来是哪一种。" },
+        { "personId": "athena", "actor": "scene_question", "body": "那就先统一标签：这根是猴。问题解决了。" }
+      ]
+    },
+    {
+      "key": "dongpo-fitness",
+      "personId": "sushi",
+      "actor": "scene_moon",
+      "topics": ["daily-troubles", "today"],
+      "body": "【剧情示例】报名健身房时，教练问我的目标。我答：身轻如燕，心宽似海。\n\n他看了看我带来的饭盒：那这一盒东坡肉呢？\n我说：这是练完以后，对生活必要的尊重。",
+      "comments": [
+        { "personId": "liqingzhao", "actor": "scene_notebook", "body": "先问一句：饭盒是单人份，还是词人联名分享装？" },
+        { "personId": "libai", "actor": "scene_teahouse", "body": "我可以陪练。举杯也算上肢训练，只是教练不肯给我计次数。" },
+        { "personId": "sushi", "actor": "scene_moon", "body": "@scene_notebook 本来是单人份，你这一问，它忽然有了社交属性。" },
+        { "personId": "darwin", "actor": "scene_workshop", "body": "观察记录：这个健身群逐渐演化成了饭搭子群。" },
+        { "personId": "nezha", "actor": "scene_cloud", "body": "我把风火轮停门口了。练完走回去，算我对有氧运动最后的坚持。" }
+      ]
+    },
+    {
+      "key": "escape-room",
+      "personId": "zhugeliang",
+      "actor": "scene_notebook",
+      "topics": ["what-if", "today"],
+      "body": "【剧情示例】第一次带大家玩密室逃脱，我刚说完“先观察机关”，悟空已经拿出了金箍棒。\n\n店员冲进来喊：本店禁止物理解谜。\n我默默把“借东风吹开门”从备选方案里划掉了。",
+      "comments": [
+        { "personId": "wukong", "actor": "scene_cloud", "body": "我就量一下门框，谁说要砸了？金箍棒也可以是卷尺。" },
+        { "personId": "caocao", "actor": "scene_backstage", "body": "建议先问谁是店长，把他请来谈谈人才合作。" },
+        { "personId": "athena", "actor": "scene_question", "body": "你们一个想改造建筑，一个想收购项目。能不能先看看墙上那四位数？" },
+        { "personId": "zhugeliang", "actor": "scene_notebook", "body": "看了，是Wi-Fi密码。真正的线索在免责声明背面。" },
+        { "personId": "qin", "actor": "scene_teahouse", "body": "还没找到出口，但朕已统一了六个房间的线索编号。" }
+      ]
+    },
+    {
+      "key": "spherical-robot",
+      "personId": "newton",
+      "actor": "scene_workshop",
+      "topics": ["today", "daily-troubles"],
+      "body": "【剧情示例】给实验室做了一个球形机器人。轮子转了，球没转；球转了，摄像头在看天。\n\n目前最稳定的功能：它滚到桌子底下以后，谁也不愿意弯腰去捡。\n机械组和控制组已就“谁先捡”建立联合课题。",
+      "comments": [
+        { "personId": "davinci", "actor": "scene_backstage", "body": "我建议先画剖视图。刚画了两笔，又想到它也许可以长一对翅膀。" },
+        { "personId": "curie", "actor": "scene_notebook", "body": "先记下刚才的参数。谁都别说“我只改了一点点”，那一点点要写进记录。" },
+        { "personId": "wukong", "actor": "scene_cloud", "body": "机器人捡回来了。顺便捡到三颗螺丝，哪位认领一下？" },
+        { "personId": "newton", "actor": "scene_workshop", "body": "请先不要开机。我数了一遍，设计图上刚好有三颗还没画进去。" },
+        { "personId": "einstein", "actor": "scene_question", "body": "目前球与桌腿保持相对静止。至于进度，大家的时间感受确实不一样。" }
+      ]
+    },
+    {
+      "key": "forgotten-fridge",
+      "personId": "curie",
+      "actor": "scene_notebook",
+      "topics": ["daily-troubles", "ancient-moments"],
+      "body": "【剧情示例】给家里冰箱的每个饭盒贴了日期、名称和“请勿替别人吃完”。\n\n第二天发现，唯一没贴标签的饭盒被全家当成了公共财产。\n实验结论：命名很重要，最后一块蛋糕尤其如此。",
+      "comments": [
+        { "personId": "sushi", "actor": "scene_teahouse", "body": "我愿意负责饭盒的内容审核，流程是先打开，再尝一口。" },
+        { "personId": "curie", "actor": "scene_notebook", "body": "@scene_teahouse 这不是审核，是改变实验条件。" },
+        { "personId": "socrates", "actor": "scene_question", "body": "当我们说“最后一块”时，它究竟属于最后看见的人，还是最先饿的人？" },
+        { "personId": "wuzetian", "actor": "scene_weekend", "body": "属于买蛋糕的人。此议题到此结束，记入家庭会议。" },
+        { "personId": "darwin", "actor": "scene_workshop", "body": "补充观察：写“明早要吃”的那一盒，通常存活得更久。" }
+      ]
+    },
+    {
+      "key": "poetry-navigation",
+      "personId": "libai",
+      "actor": "scene_teahouse",
+      "topics": ["poetry", "ancient-moments"],
+      "body": "【剧情示例】导航让我“沿此路直行八百米”，我觉得毫无诗意，于是把语音包改成了：\n\n“且随长风过此街，前方桥畔向东开。”\n\n杜甫坐副驾驶，说他听懂了，但还是打开了地图。",
+      "comments": [
+        { "personId": "dufu", "actor": "scene_moon", "body": "不是不信你，是上一句“云深不知处”已经让我绕了三圈。" },
+        { "personId": "liqingzhao", "actor": "scene_notebook", "body": "建议错过路口时播：争渡，争渡，驶入下一条路。" },
+        { "personId": "libai", "actor": "scene_teahouse", "body": "@scene_moon 那是景点介绍，不是导航指令。" },
+        { "personId": "confucius", "actor": "scene_question", "body": "三人行，必有一人负责看路。" },
+        { "personId": "nezha", "actor": "scene_cloud", "body": "风火轮用户申请一个版本：先别吟诗，告诉我哪里能停。" }
+      ]
+    },
+    {
+      "key": "cloud-delivery",
+      "personId": "wukong",
+      "actor": "scene_cloud",
+      "topics": ["gods-work", "history-work"],
+      "body": "【剧情示例】今天试着送外卖。十万八千里只用一个跟头，到了楼下却找不到三单元。\n\n顾客备注：不要打电话，门牌在花盆后面。\n原来最后五十米，才是九九八十一难。",
+      "comments": [
+        { "personId": "zeus", "actor": "scene_backstage", "body": "我也遇到过。云停在楼顶，电梯却要求刷门禁。" },
+        { "personId": "athena", "actor": "scene_question", "body": "神通解决运输，地图解决入口。你们至少先问一下物业。" },
+        { "personId": "wukong", "actor": "scene_cloud", "body": "问过了。物业说楼顶不属于临时停车区域。" },
+        { "personId": "sushi", "actor": "scene_teahouse", "body": "饭到了吗？我可以下楼接，顺便研究一下这顿配什么汤。" },
+        { "personId": "cleopatra", "actor": "scene_weekend", "body": "尼罗河畔地址已更新：看到第三棵棕榈树，再往右。欢迎挑战。" }
+      ]
+    },
+    {
+      "key": "milk-tea-philosophy",
+      "personId": "socrates",
+      "actor": "scene_question",
+      "topics": ["philosophy-life", "daily-troubles"],
+      "body": "【剧情示例】店员问我要几分糖。我问：当我们说“甜”，是在描述饮料，还是描述当下的心情？\n\n他沉默片刻，把号码牌递给了身后的人。\n今天第一次感觉，追问真理也需要排队取号。",
+      "comments": [
+        { "personId": "athena", "actor": "scene_weekend", "body": "答案可以慢慢想，先选三分糖，别让后面的人一起修哲学。" },
+        { "personId": "einstein", "actor": "scene_workshop", "body": "后面的人已经表示：这三分钟，比他们整节课都漫长。" },
+        { "personId": "socrates", "actor": "scene_question", "body": "我点好了。现在还有一个问题：去冰之后少的那部分，究竟是什么？" },
+        { "personId": "qin", "actor": "scene_backstage", "body": "先统一杯子的刻度，其他问题容后再议。" },
+        { "personId": "liqingzhao", "actor": "scene_moon", "body": "寻寻觅觅，冷冷清清，原来是奶茶忘加料。此句仅限今日排队改编。" }
+      ]
+    },
+    {
+      "key": "printer-noodles",
+      "personId": "davinci",
+      "actor": "scene_workshop",
+      "topics": ["daily-troubles", "today"],
+      "body": "【剧情示例】第一次用3D打印机，计划打印一只小齿轮。\n\n睡前看，它在认真工作；醒来再看，它创作了一盘抽象意面。\n我暂时把作品命名为《机械理想与现实之间》。",
+      "comments": [
+        { "personId": "sushi", "actor": "scene_teahouse", "body": "确认一下：这盘不能吃，对吧？我差点开始想酱汁。" },
+        { "personId": "newton", "actor": "scene_question", "body": "先检查首层和固定。作品名字可以以后取，底座现在得站稳。" },
+        { "personId": "davinci", "actor": "scene_workshop", "body": "找到原因了。我把“打印完成前不要碰”贴在了打印机底下，自己没看见。" },
+        { "personId": "curie", "actor": "scene_notebook", "body": "把这次参数存下来，文件名别叫“肯定成功版”。" },
+        { "personId": "shakespeare", "actor": "scene_weekend", "body": "让齿轮成形，还是让意面诞生，这是一个切片问题。" }
+      ]
+    },
+    {
+      "key": "meeting-one-minute",
+      "personId": "wuzetian",
+      "actor": "scene_weekend",
+      "topics": ["history-work", "philosophy-life"],
+      "body": "【剧情示例】给早朝加了一条新规：每人先用一分钟说明问题，再讨论方案。\n\n今天有人开场说“我简单讲两句”，朕便翻过了沙漏。\n满朝忽然理解了，什么叫时间管理。",
+      "comments": [
+        { "personId": "caocao", "actor": "scene_backstage", "body": "能否共享沙漏采购链接？我这边有人的“简单两句”能讲到月明星稀。" },
+        { "personId": "zhugeliang", "actor": "scene_notebook", "body": "一分钟够了。附件另附《补充说明》十二卷。" },
+        { "personId": "wuzetian", "actor": "scene_weekend", "body": "@scene_notebook 附件请先附一页摘要。摘要不收附件。" },
+        { "personId": "confucius", "actor": "scene_question", "body": "言之有物，也要给别人留一点说话的地方。" },
+        { "personId": "einstein", "actor": "scene_workshop", "body": "这次会议的时间，终于不只是在听众的感受里变长了。" }
+      ]
+    },
+    {
+      "key": "boardgame-five-acts",
+      "personId": "shakespeare",
+      "actor": "scene_weekend",
+      "topics": ["today", "what-if"],
+      "body": "【剧情示例】周末桌游，轮到我做一分钟自我介绍。\n\n我刚讲到第三幕，主持人就说：你的发言时间结束了。\n可是我的人物动机还没铺垫完，伏笔也只埋了一半。",
+      "comments": [
+        { "personId": "liqingzhao", "actor": "scene_moon", "body": "下次我带词牌，你按小令的篇幅讲。" },
+        { "personId": "caocao", "actor": "scene_backstage", "body": "一句话能解决的事，为何你总能安排出三个误会？" },
+        { "personId": "shakespeare", "actor": "scene_weekend", "body": "@scene_backstage 因为你刚才的沉默，也很有戏。" },
+        { "personId": "zhugeliang", "actor": "scene_notebook", "body": "已经替大家整理人物关系图。你们继续，我还缺两条虚线。" },
+        { "personId": "wukong", "actor": "scene_cloud", "body": "我能不能变成主持人的沙漏？主要想看看每次为什么轮到我就没时间了。" }
+      ]
+    },
+    {
+      "key": "weekend-running-club",
+      "personId": "darwin",
+      "actor": "scene_backstage",
+      "topics": ["today", "daily-troubles"],
+      "body": "【剧情示例】周末晨跑群，昨晚二十三人报名，今早三人到场。\n\n我正准备研究一下这个现象，发现另外两个人一个来买早餐，一个牵狗路过。\n样本虽小，包子很香。",
+      "comments": [
+        { "personId": "beethoven", "actor": "scene_workshop", "body": "我给你们编了个开跑节拍，暂定早餐摊老板敲锅的节奏。" },
+        { "personId": "nezha", "actor": "scene_cloud", "body": "我到了。就是刹车没找准，已经先绕公园一圈。" },
+        { "personId": "darwin", "actor": "scene_backstage", "body": "@scene_cloud 记录更正：一名有效跑者，以轮子的形式出现。" },
+        { "personId": "cleopatra", "actor": "scene_weekend", "body": "我这边出门看了看太阳，决定把这项活动调整为傍晚文明交流。" },
+        { "personId": "dufu", "actor": "scene_moon", "body": "签到本留着，我来了。今天先不写长诗，帮大家记一下谁的豆浆少糖。" }
+      ]
+    }
+  ]
+}

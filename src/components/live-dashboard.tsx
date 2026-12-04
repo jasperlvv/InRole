@@ -4,14 +4,15 @@ import Link from "next/link";
 import { authRequest } from "@/data/auth-api";
 import type { CatalogDTO, ImageDTO } from "@/lib/community-types";
 import { api, Failure, LiveShell, useResource } from "./live-shared";
-import { StageActivity, StageWallet } from "./live-personal";
+import { StageActivity } from "./live-personal";
+import { LiveEconomyWallet } from "./live-economy";
 import { StageTrending, StageRankings } from "./live-rankings";
 import s from "./live-community.module.css";
 import { Modal } from "./modal";
 import { PageHeading } from "./live-shared";
 
 type Dashboard = { requests: { id: string; name: string; bio: string; sourceUrl: string | null }[]; reports: { id: string; reason: string; postId: string | null; commentId: string | null; reviewId: string | null }[]; users: { id: string; handle: string; status: string; role: string }[]; audit: { id: string; action: string; reason: string; targetType: string; targetId: string; createdAt: string }[]; people: { id: string; name: string; bio: string; primaryInterestId: string; active: boolean }[]; topics: { id: string; name: string; description: string; active: boolean }[] };
-export function LiveWallet() { return <StageWallet />; }
+export function LiveWallet() { return <LiveEconomyWallet />; }
 export function LiveTrending() { return <StageTrending />; }
 export function LiveRankings() { return <StageRankings />; }
 export function LiveActivity() { return <StageActivity />; }

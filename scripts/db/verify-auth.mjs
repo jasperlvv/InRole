@@ -136,7 +136,7 @@ try {
     assert.ok(/^\$argon2id\$v=19\$m=19456,t=2,p=1\$/.test(primary.passwordHash));
     assert.ok(await verify(primary.passwordHash, initialPassword));
     const wallet = (await owner.query('SELECT balance FROM inrole.wallets WHERE "userId"=$1', [primary.id])).rows[0];
-    assert.equal(wallet.balance, "10");
+    assert.equal(wallet.balance, "20");
     const session = (await owner.query('SELECT "tokenHash",extract(epoch FROM "expiresAt"-"createdAt")::int AS ttl FROM inrole.auth_sessions WHERE "userId"=$1', [primary.id])).rows[0];
     assert.equal(session.tokenHash, createHash("sha256").update(payload.token).digest("hex"));
     assert.equal(session.ttl, 604800);

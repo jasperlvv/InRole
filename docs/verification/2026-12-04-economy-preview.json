@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-04",
+  "base": "http://localhost:3110",
+  "results": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/live/wallet",
+      "status": 200
+    },
+    {
+      "route": "/live/draw",
+      "status": 200
+    },
+    {
+      "route": "/live/cards",
+      "status": 200
+    },
+    {
+      "route": "/live/daily",
+      "status": 200
+    },
+    {
+      "route": "/live/rewards",
+      "status": 200
+    },
+    {
+      "route": "/live/economy-admin",
+      "status": 200
+    },
+    {
+      "route": "/api/health",
+      "status": 200
+    },
+    {
+      "route": "/api/ready",
+      "status": 200
+    }
+  ],
+  "publicDaily": {
+    "day": "2026-12-04",
+    "title": "该不该把工作交给人工智能"
+  },
+  "privateWalletUnauthorized": 401,
+  "browserVerified": false
+}

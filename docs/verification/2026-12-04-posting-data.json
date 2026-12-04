@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-04",
+  "migration": "20261204000200_posting_single_currency",
+  "before": {
+    "counts": {
+      "app_users": 13,
+      "people": 22,
+      "posts": 21,
+      "comments": 63,
+      "post_likes": 7,
+      "wallets": 5,
+      "coin_operations": 15,
+      "coin_entries": 15,
+      "character_cards": 31,
+      "card_draws": 4
+    },
+    "base": "101",
+    "secondary": "0",
+    "value": "101"
+  },
+  "after": {
+    "counts": {
+      "app_users": 13,
+      "people": 22,
+      "posts": 21,
+      "comments": 63,
+      "post_likes": 7,
+      "wallets": 5,
+      "coin_operations": 15,
+      "coin_entries": 15,
+      "character_cards": 31,
+      "card_draws": 4
+    },
+    "base": "101",
+    "secondary": "0",
+    "value": "101"
+  },
+  "preserved": true
+}

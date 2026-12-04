@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-04",
+  "base": "http://localhost:3110",
+  "results": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/live/compose",
+      "status": 200
+    },
+    {
+      "route": "/live/register",
+      "status": 200
+    },
+    {
+      "route": "/live/login",
+      "status": 200
+    },
+    {
+      "route": "/live/onboarding",
+      "status": 200
+    },
+    {
+      "route": "/live/preferences",
+      "status": 200
+    },
+    {
+      "route": "/live/daily",
+      "status": 200
+    },
+    {
+      "route": "/live/wallet",
+      "status": 200
+    },
+    {
+      "route": "/people/libai.webp",
+      "status": 200
+    },
+    {
+      "route": "/people/wukong.webp",
+      "status": 200
+    },
+    {
+      "route": "/people/wuzetian.webp",
+      "status": 200
+    },
+    {
+      "route": "/api/ready",
+      "status": 200
+    }
+  ],
+  "staticAssets": 19,
+  "skills": [
+    {
+      "name": "frontend-design",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "name": "web-design-guidelines",
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+    }
+  ],
+  "browserAutomationUsed": false,
+  "visualVerified": false,
+  "deployed": false
+}

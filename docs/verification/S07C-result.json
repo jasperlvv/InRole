@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-25",
+  "date": "2026-12-04",
   "runtime": "Next.js production / Node.js / PostgreSQL",
   "scenarios": 13,
   "results": [
@@ -57,11 +57,11 @@
     }
   ],
   "developmentCounts": {
-    "app_users": 3,
-    "password_credentials": 3,
-    "wallets": 3,
-    "coin_operations": 4,
-    "coin_entries": 4
+    "app_users": 12,
+    "password_credentials": 4,
+    "wallets": 4,
+    "coin_operations": 14,
+    "coin_entries": 14
   },
   "browserDataImported": false,
   "authenticationTestScope": "session reads; registration and password mutation covered separately by verify:s08"

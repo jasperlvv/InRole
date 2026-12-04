@@ -266,7 +266,7 @@ export function tipPerson(state: ContentState, handle: string | null, personId: 
   const previous = state.transactions.find((item) => item.handle === handle && item.kind === "tip" && item.requestKey === requestKey);
   if (previous) { if (previous.personId !== personId || previous.amount !== amount) throw new Error("这次投币请求已处理，请重新确认数量。"); return state; }
   if (!Number.isSafeInteger(amount) || amount < 1) throw new Error("投币数量必须是正整数。");
-  if (amount > walletBalance(state, handle)) throw new Error("通宝余额不足，投币尚未发生。");
+  if (amount > walletBalance(state, handle)) throw new Error("元宝余额不足，投币尚未发生。");
   return { ...state, transactions: [...state.transactions, { id: `tip-${handle}-${requestKey}`, handle, personId, kind: "tip", amount, day: chinaDay(now), createdAt: now, requestKey }] };
 }
 export function giftPostAuthor(state: ContentState, handle: string | null, postId: string, amount: number, requestKey: string, now: number): ContentState {
@@ -277,9 +277,9 @@ export function giftPostAuthor(state: ContentState, handle: string | null, postI
   if (previous) { if (previous.postId !== postId || previous.amount !== amount) throw new Error("这次赠送已处理，请重新确认。"); return state; }
   const post = state.posts.find((item) => item.id === postId);
   if (!post) throw new Error("帖子已不存在，无法赠送。");
-  if (post.handle === handle) throw new Error("不能给自己的帖子赠送通宝。");
+  if (post.handle === handle) throw new Error("不能给自己的帖子赠送元宝。");
   if (!Number.isFinite(now) || now < post.createdAt || now <= 0) throw new Error("赠送时间无效，请刷新后重试。");
-  if (amount > walletBalance(state, handle)) throw new Error("通宝余额不足，赠送尚未发生。");
+  if (amount > walletBalance(state, handle)) throw new Error("元宝余额不足，赠送尚未发生。");
   if (!Number.isSafeInteger(walletBalance(state, post.handle) + amount)) throw new Error("收款账号余额已达上限，赠送尚未发生。");
   return { ...state, transactions: [...state.transactions, { id: `gift-${handle}-${requestKey}`, handle, kind: "gift", amount, recipientHandle: post.handle, postId, day: chinaDay(now), createdAt: now, requestKey }] };
 }
@@ -361,9 +361,9 @@ export function deserializeContent(raw: string): ContentState {
   for (const review of state.reviews) { const pair = `${review?.handle}:${review?.personId}`; if (!review || typeof review.id !== "string" || !validHandle(review.handle) || !findPerson(review.personId) || !Number.isInteger(review.score) || review.score < 1 || review.score > 5 || typeof review.body !== "string" || characterCount(review.body) > 500 || !validTime(review.updatedAt) || reviewPairs.has(pair)) throw new Error("本机评分数据无效。"); reviewPairs.add(pair); }
   const transactionIds = new Set<string>(); const grants = new Set<string>(); const tipRequests = new Set<string>(); const giftRequests = new Set<string>();
   for (const item of state.transactions) {
-    if (!item || typeof item.id !== "string" || transactionIds.has(item.id) || !validHandle(item.handle) || !validTime(item.createdAt) || !Number.isSafeInteger(item.amount) || item.amount <= 0 || item.day !== chinaDay(item.createdAt) || !["grant", "tip", "gift"].includes(item.kind)) throw new Error("本机通宝流水无效。");
+    if (!item || typeof item.id !== "string" || transactionIds.has(item.id) || !validHandle(item.handle) || !validTime(item.createdAt) || !Number.isSafeInteger(item.amount) || item.amount <= 0 || item.day !== chinaDay(item.createdAt) || !["grant", "tip", "gift"].includes(item.kind)) throw new Error("本机元宝流水无效。");
     transactionIds.add(item.id);
-    if (item.kind !== "gift" && (item.recipientHandle !== undefined || item.postId !== undefined)) throw new Error("本机通宝流水类型无效。");
+    if (item.kind !== "gift" && (item.recipientHandle !== undefined || item.postId !== undefined)) throw new Error("本机元宝流水类型无效。");
     if (item.kind === "grant") { const pair = `${item.handle}:${item.day}`; if (item.amount !== 10 || grants.has(pair)) throw new Error("本机每日领取记录无效。"); grants.add(pair); }
     else if (item.kind === "tip") { const pair = `${item.handle}:${item.requestKey}`; if (!item.personId || !findPerson(item.personId) || typeof item.requestKey !== "string" || tipRequests.has(pair)) throw new Error("本机投币记录无效。"); tipRequests.add(pair); }
     else {
@@ -372,7 +372,7 @@ export function deserializeContent(raw: string): ContentState {
       giftRequests.add(pair);
     }
   }
-  for (const handle of new Set(state.transactions.flatMap((item) => item.kind === "gift" ? [item.handle, item.recipientHandle!] : [item.handle]))) { const balance = walletBalance(state, handle); if (!Number.isSafeInteger(balance) || balance < 0) throw new Error("本机通宝余额无效。"); }
+  for (const handle of new Set(state.transactions.flatMap((item) => item.kind === "gift" ? [item.handle, item.recipientHandle!] : [item.handle]))) { const balance = walletBalance(state, handle); if (!Number.isSafeInteger(balance) || balance < 0) throw new Error("本机元宝余额无效。"); }
   for (const item of state.reports) if (!item || !validHandle(item.handle) || typeof item.targetId !== "string" || !["post", "comment", "review"].includes(item.kind) || typeof item.reason !== "string" || !validTime(item.createdAt)) throw new Error("本机举报记录无效。");
   if (!Array.isArray(state.pollVotes) || !Array.isArray(state.characterRequests)) throw new Error("投票或人物申请数据无效。");
   const voters = new Set<string>();

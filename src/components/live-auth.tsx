@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,9 +8,10 @@ import { liveReturnTo } from "@/lib/live-auth-rules";
 import { handleError, passwordError } from "@/lib/account-rules";
 import { AuthRequestError, authRequest, readAccount } from "@/data/auth-api";
 import styles from "./live-auth.module.css";
+import { Icon } from "./icon";
 
 function LiveFrame({ children }: { children: React.ReactNode }) {
-  return <div className={styles.screen}><header className={styles.header}><Link className={styles.brand} href="/"><Image src="/brand/inrole-logo-v2.jpg" width={52} height={52} alt="" /><strong>InRole <span>入戏</span></strong></Link><nav className={styles.actions}><Link href="/live">帖子广场</Link><Link href="/live/activity">我的活动</Link><Link href="/live/wallet">通宝钱包</Link></nav></header><main className={styles.main}>{children}</main><footer className={styles.footer}>真实账号 · ID 与密码登录 <Link href="/demo">切换到演示预览</Link></footer></div>;
+  return <div className={styles.screen}><header className={styles.header}><Link className={styles.brand} href="/"><Image src="/brand/inrole-logo-v2.jpg" width={52} height={52} alt="" /><strong>InRole <span>入戏</span></strong></Link><nav className={styles.headerNav}><Link href="/live"><Icon name="back" size={15} />回到帖子广场</Link></nav></header><main className={styles.main}><aside className={styles.story}><div className={styles.storyHeading}><span>一个名字，另一种可能</span><h2>同一刻，<br />不同的视角。</h2><p>可以是诗人的日常，<br />也可以是神仙的小烦恼。<br />有趣的故事，从你开口的这一刻开始。</p></div><div className={styles.portraits} aria-label="可扮演的公共人物"><figure><Image src="/people/libai.webp" alt="李白" width={140} height={180} /><figcaption>李白<small>诗里有远方，也有今天</small></figcaption></figure><figure><Image src="/people/wukong.webp" alt="孙悟空" width={140} height={180} /><figcaption>孙悟空<small>这次，想聊点人间的事</small></figcaption></figure><figure><Image src="/people/wuzetian.webp" alt="武则天" width={140} height={180} /><figcaption>武则天<small>自己的台词，自己来写</small></figcaption></figure></div><p className={styles.storyFoot}><span />人物来自公共库，每次发言都可以重新选择</p></aside><div className={styles.formColumn}>{children}</div></main><footer className={styles.footer}>用不同的身份，表达真实的你。<Link href="/terms">用户协议</Link><Link href="/privacy">隐私政策</Link></footer></div>;
 }
 function Failure({ error }: { error: unknown }) {
   if (!error) return null;
@@ -23,11 +24,14 @@ export function LiveAuthForm({ mode, next }: { mode: "login" | "register"; next:
   const [visible, setVisible] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<unknown>(null);
+  const [fieldIssues, setFieldIssues] = useState<{ handle?: string; password?: string }>({});
+  const handleField = useRef<HTMLInputElement>(null), passwordField = useRef<HTMLInputElement>(null);
   const router = useRouter();
   async function submit(event: FormEvent) {
     event.preventDefault(); if (pending) return;
-    const issue = handleError(handle) || passwordError(password);
-    if (issue) { setError(new Error(issue)); return; }
+    const issues = { handle: handleError(handle) || undefined, password: passwordError(password) || undefined };
+    setFieldIssues(issues);
+    if (issues.handle || issues.password) { (issues.handle ? handleField : passwordField).current?.focus(); return; }
     setPending(true); setError(null);
     try {
       const account = await authRequest<AccountDTO>(`/api/v1/auth/${mode}`, "POST", { handle, password });
@@ -39,8 +43,8 @@ export function LiveAuthForm({ mode, next }: { mode: "login" | "register"; next:
     finally { setPending(false); }
   }
   return <LiveFrame><div className={styles.card}><p className={styles.eyebrow}>换个身份，说你的话。</p><h1>{registering ? "加入入戏" : "欢迎回来"}</h1><p className={styles.subtitle}>{registering ? "一个 ID，一个密码，开启你的故事。" : "使用你的个人 ID 和密码登录。"}</p><form onSubmit={submit}>
-    <label htmlFor="real-handle">个人 ID</label><input id="real-handle" name="handle" autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={40} value={handle} disabled={pending} onChange={event => setHandle(event.target.value)} aria-describedby="real-handle-help" /><small id="real-handle-help">3～20 位字母、数字或下划线，不区分大小写。</small>
-    <label htmlFor="real-password">密码</label><div className={styles.password}><input id="real-password" name="password" type={visible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} required value={password} disabled={pending} onChange={event => setPassword(event.target.value)} aria-describedby="real-password-help" /><button type="button" onClick={() => setVisible(value => !value)} aria-pressed={visible} aria-label={visible ? "隐藏密码" : "显示密码"}>{visible ? "隐藏" : "显示"}</button></div><small id="real-password-help">8～64 个字符，支持中文和空格。</small>
+    <label htmlFor="real-handle">个人 ID</label><input id="real-handle" name="handle" ref={handleField} autoComplete="username" autoCapitalize="none" spellCheck={false} required maxLength={40} value={handle} disabled={pending} onChange={event => { setHandle(event.target.value); setFieldIssues(previous => ({ ...previous, handle: undefined })); }} placeholder="例如 poet_001…" aria-invalid={Boolean(fieldIssues.handle)} aria-describedby={fieldIssues.handle ? "real-handle-help real-handle-error" : "real-handle-help"} /><small id="real-handle-help">3～20 位字母、数字或下划线，不区分大小写。</small>{fieldIssues.handle && <p id="real-handle-error" className={styles.fieldError} role="alert">{fieldIssues.handle}</p>}
+    <label htmlFor="real-password">密码</label><div className={styles.password}><input id="real-password" name="password" ref={passwordField} type={visible ? "text" : "password"} autoComplete={registering ? "new-password" : "current-password"} required value={password} disabled={pending} onChange={event => { setPassword(event.target.value); setFieldIssues(previous => ({ ...previous, password: undefined })); }} placeholder={registering ? "设置一个只有你知道的密码…" : "输入你的密码…"} aria-invalid={Boolean(fieldIssues.password)} aria-describedby={fieldIssues.password ? "real-password-help real-password-error" : "real-password-help"} /><button type="button" onClick={() => setVisible(value => !value)} aria-pressed={visible} aria-label={visible ? "隐藏密码" : "显示密码"}>{visible ? "隐藏" : "显示"}</button></div><small id="real-password-help">8～64 个字符，支持中文和空格。</small>{fieldIssues.password && <p id="real-password-error" className={styles.fieldError} role="alert">{fieldIssues.password}</p>}
     <Failure error={error} /><button className={`button button-accent ${styles.submit}`} type="submit" disabled={pending}>{pending ? "正在处理…" : registering ? "注册账号" : "登录"}</button>
   </form>{registering && <p>点击注册表示你已阅读并同意<Link href="/terms">用户协议</Link>和<Link href="/privacy">隐私政策</Link>。</p>}{!registering && <p><Link href="/live/recover">用恢复码找回账号</Link></p>}<p className={styles.switch}>{registering ? "已有账号？" : "还没有账号？"}<Link href={`/live/${registering ? "login" : "register"}?next=${encodeURIComponent(liveReturnTo(next))}`}>{registering ? "去登录" : "注册一个 ID"}</Link></p></div></LiveFrame>;
 }
@@ -107,5 +111,5 @@ export function LiveAccountNav() {
     refresh(); window.addEventListener("focus", refresh);
     return () => { controller?.abort(); window.removeEventListener("focus", refresh); };
   }, []);
-  return <nav aria-label="真实账号" className={styles.nav}>{status === "loading" ? <span>正在验证账号…</span> : status === "error" ? <Link href="/live/me">账号状态暂不可用</Link> : account ? <><Link href="/live/me">@{account.handle}</Link>{grantFailed && <Link href="/live/wallet">通宝领取待确认</Link>}</> : <Link href="/live/login">登录 / 注册</Link>}</nav>;
+  return <nav aria-label="真实账号" className={styles.nav}>{status === "loading" ? <span>正在验证账号…</span> : status === "error" ? <Link href="/live/me">账号状态暂不可用</Link> : account ? <><Link href="/live/me">@{account.handle}</Link>{grantFailed && <Link href="/live/wallet">元宝领取待确认</Link>}</> : <Link href="/live/login">登录 / 注册</Link>}</nav>;
 }

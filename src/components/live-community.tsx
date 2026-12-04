@@ -1,11 +1,9 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import type { PageInfo } from "@/lib/api-types";
-import type { CatalogDTO, PreferencesDTO, PostDTO, CommentDTO, ImageDTO } from "@/lib/community-types";
-import { authEnvelope, authRequest, readAccount } from "@/data/auth-api";
-import { liveReturnTo } from "@/lib/live-auth-rules";
+import type { PostDTO, CommentDTO } from "@/lib/community-types";
+import { authEnvelope, authRequest } from "@/data/auth-api";
 import { api, Failure, LiveShell, useResource } from "./live-shared";
 import s from "./live-community.module.css";
 import { StageFeed, StagePostCard, FigureAvatar, ReportDialog } from "./live-stage";
@@ -23,45 +21,11 @@ function useAction(reload?: () => void) {
   }
   return { pending, run, feedback: <><Failure error={error} />{notice && <p className={s.notice} role="status">{notice}</p>}</> };
 }
-export function LivePreferences({ onboarding = false, next = "/live" }: { onboarding?: boolean; next?: string }) {
-  const prefs = useResource<PreferencesDTO>(api("preferences")), catalog = useResource<CatalogDTO>(api("catalog"));
-  const [selection, setSelection] = useState<string[] | null>(null), router = useRouter(), action = useAction(prefs.reload);
-  const selected = selection ?? prefs.data?.interestIds ?? [];
-  async function save(finish: boolean, skip = false) {
-    await action.run(async () => {
-      await authRequest(api("preferences"), "PUT", { interestIds: skip ? [] : selected, finishOnboarding: finish });
-      if (finish) router.replace(liveReturnTo(next));
-    });
-  }
-  return <LiveShell><h1>{onboarding ? "让故事从你的喜好开始" : "我的喜好"}</h1><p>选择1～5项。喜好影响推荐，每次发言仍可自由选择人物。</p><Failure error={prefs.error || catalog.error} />{prefs.loading && <p role="status">正在读取喜好…</p>}{prefs.data && catalog.data && <><div className={s.chips}>{catalog.data.interests.map(tag => <label key={tag.id}><input type="checkbox" checked={selected.includes(tag.id)} disabled={action.pending || (!selected.includes(tag.id) && selected.length >= 5)} onChange={() => setSelection(selected.includes(tag.id) ? selected.filter(id => id !== tag.id) : [...selected, tag.id])} />{tag.name}</label>)}</div><p className={s.muted}>已选 {selected.length}/5；可先保存，稍后继续。</p>{action.feedback}<div className={s.row}><button className={s.primary} disabled={action.pending || selected.length === 0} onClick={() => void save(onboarding)}>保存{onboarding ? "并开始浏览" : "喜好"}</button>{onboarding && <><button disabled={action.pending} onClick={() => void save(false)}>暂存选择</button><button disabled={action.pending} onClick={() => void save(true, true)}>暂时跳过</button></>}</div></>}</LiveShell>;
-}
+export { LivePreferences } from "./live-preferences";
 function Identity({ person, author }: Pick<PostDTO, "person" | "author">) {
   return <div className={s.row}><FigureAvatar person={person} /><Link href={`/live/people/${person.id}`}><strong>{person.name}</strong></Link><Link href={`/live/users/${author.handle}`}>· @{author.handle}</Link><span className={s.muted}>用户扮演</span></div>;
 }
-export function LiveComposer({ quoteId = "", initialPersonId = "", onPublished }: { quoteId?: string; initialPersonId?: string; onPublished?: () => void }) {
-  const catalog = useResource<CatalogDTO>(api("catalog")), prefs = useResource<PreferencesDTO>(api("preferences"));
-  const [personId, setPerson] = useState(initialPersonId), [body, setBody] = useState(""), [topicIds, setTopics] = useState<string[]>([]), [media, setMedia] = useState<ImageDTO[]>([]), [pollQuestion, setPollQuestion] = useState(""), [pollOptions, setPollOptions] = useState(""), [duration, setDuration] = useState(1), [handle, setHandle] = useState("");
-  const key = useRef({ payload: "", id: "" }), action = useAction(onPublished), router = useRouter();
-  useEffect(() => {
-    let active = true;
-    void readAccount().then(account => { if (!active) return; setHandle(account.handle); try { const draft = JSON.parse(sessionStorage.getItem(`inrole.live.draft.${account.handle}`) || "null"); if (draft) { setBody(draft.body || ""); setPerson(initialPersonId || draft.personId || ""); setTopics(Array.isArray(draft.topicIds) ? draft.topicIds : []); setMedia(Array.isArray(draft.media) ? draft.media : []); setPollQuestion(draft.pollQuestion || ""); setPollOptions(draft.pollOptions || ""); setDuration([1,3,7].includes(draft.duration) ? draft.duration : 1); if (draft.key?.id && draft.key?.payload) key.current = draft.key; } } catch { /* Keep the editable in-memory draft. */ } }).catch(() => {});
-    return () => { active = false; };
-  }, [initialPersonId]);
-  useEffect(() => { if (handle) { try { sessionStorage.setItem(`inrole.live.draft.${handle}`, JSON.stringify({ body, personId, topicIds, media, pollQuestion, pollOptions, duration, key: key.current })); } catch { /* Draft is still kept in the form after a failure. */ } } }, [handle, body, personId, topicIds, media, pollQuestion, pollOptions, duration]);
-  async function submit(event: FormEvent) {
-    event.preventDefault();
-    if (!personId) return;
-    const payload = { personId, body, topicIds, mediaIds: media.map(item => item.id), quotePostId: quoteId || null, poll: pollQuestion ? { question: pollQuestion, options: pollOptions.split("\n").map(v => v.trim()).filter(Boolean), durationDays: duration } : null };
-    const serialized = JSON.stringify(payload); if (key.current.payload !== serialized) key.current = { payload: serialized, id: crypto.randomUUID() };
-    if (handle) { try { sessionStorage.setItem(`inrole.live.draft.${handle}`, JSON.stringify({ body, personId, topicIds, media, pollQuestion, pollOptions, duration, key: key.current })); } catch { /* Keep the pending key in memory. */ } }
-    await action.run(async () => {
-      const result = await authRequest<{ id: string }>(api("posts"), "POST", payload, undefined, { "Idempotency-Key": key.current.id });
-      setBody(""); setMedia([]); setPollQuestion(""); setPollOptions(""); key.current = { payload: "", id: "" };
-      router.push(`/live/posts/${result.id}`);
-    }, "发布成功。");
-  }
-  return <section className={s.card}><h2>{quoteId ? "引用这篇帖子" : "写一出新故事"}</h2><Failure error={catalog.error} />{!handle ? <p><Link href="/live/login?next=%2Flive">登录后发帖</Link></p> : <form onSubmit={submit}><LivePersonPicker value={personId} onChange={setPerson} recentIds={prefs.data?.recentPeople} disabled={action.pending} /><label>帖子正文<textarea rows={4} maxLength={1000} value={body} onChange={e => setBody(e.target.value)} placeholder="换个身份，说你的话（最多500字）" /></label><fieldset><legend>话题（最多3项）</legend><div className={s.chips}>{catalog.data?.topics.map(topic => <label key={topic.id}><input type="checkbox" checked={topicIds.includes(topic.id)} disabled={!topicIds.includes(topic.id) && topicIds.length >= 3} onChange={() => setTopics(topicIds.includes(topic.id) ? topicIds.filter(id => id !== topic.id) : [...topicIds, topic.id])} />{topic.name}</label>)}</div></fieldset><label>图片最多6张（每张5MB），或1个视频（30MB）<input type="file" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm" disabled={action.pending || (media.length >= 6 || media.some(item => item.kind === "video"))} onChange={e => { const file = e.target.files?.[0]; if (file) void action.run(async () => { const data = new FormData(); data.append("file", file); const item = await authRequest<ImageDTO>(api("media"), "POST", data); setMedia(previous => [...previous, item]); }, "图片已上传。"); e.target.value = ""; }} /></label><div className={s.row}>{media.map(item => <button key={item.id} type="button" onClick={() => setMedia(media.filter(value => value.id !== item.id))}>移除{item.kind === "video" ? "视频" : "图片"} {media.indexOf(item) + 1}</button>)}</div><details><summary>添加单选投票</summary><label>投票问题<input maxLength={100} value={pollQuestion} onChange={e => setPollQuestion(e.target.value)} /></label><label>选项（2～4个，每行一个）<textarea rows={4} value={pollOptions} onChange={e => setPollOptions(e.target.value)} /></label><label>有效期<select value={duration} onChange={e => setDuration(Number(e.target.value))}><option value={1}>1天</option><option value={3}>3天</option><option value={7}>7天</option></select></label></details>{quoteId && <p>引用原帖：<Link href={`/live/posts/${quoteId}`}>查看原帖</Link></p>}{action.feedback}<button className={s.primary} disabled={action.pending || !personId} type="submit">{action.pending ? "处理中…" : "发布帖子"}</button></form>}</section>;
-}
+export { LiveComposer } from "./live-composer";
 export function PostCard({ post, refresh }: { post: PostDTO; refresh: () => void }) { return <StagePostCard post={post} refresh={refresh} />; }
 export function LiveFeed(props: { filter?: string; heading?: string; intro?: React.ReactNode }) { return <StageFeed {...props} />; }
 export function LivePost({ id }: { id: string }) {

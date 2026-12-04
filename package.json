@@ -31,6 +31,7 @@
     "verify:s07c": "node --experimental-strip-types scripts/db/verify-api.mjs",
     "verify:s07a": "prisma validate && prisma generate && node --experimental-strip-types scripts/s07a/verify-next.mjs",
     "preview:local": "node scripts/preview.mjs",
+    "verify:economy": "node --experimental-strip-types scripts/db/verify-economy.mjs",
     "verify:community": "node --experimental-strip-types scripts/db/verify-community.mjs",
     "backup:verify": "node scripts/db/backup-verify.mjs",
     "verify:s16:browser": "node scripts/db/s16-browser.mjs"

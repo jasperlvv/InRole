@@ -25,18 +25,18 @@ export function WalletPage() {
   const giftsReceived = entries.filter((item) => item.kind === "gift" && item.recipientHandle === user.handle).reduce((sum, item) => sum + item.amount, 0);
   const giftsSent = entries.filter((item) => item.kind === "gift" && item.handle === user.handle).reduce((sum, item) => sum + item.amount, 0);
   return <section className="account-section">
-    <PersonalHeading title={t("我的通宝")} subtitle={t("天圆地方，一枚通宝，一份欣赏。")} /><ContentNotice />
-    <div className="wallet-hero"><Icon name="coin" size={48} className="wallet-coin" /><span>{t("模拟余额")}</span><h2>{walletBalance(state, user.handle)}<small>{t("通宝")}</small></h2><div><span>{t("累计领取 ")}{received}</span><Link href="/">{t("去赠送贴主")}<Icon name="arrow" size={16} /></Link></div><div className="wallet-totals"><span>{t("收到赠送")} {giftsReceived}</span><span>{t("赠予贴主")} {giftsSent}</span><span>{t("支持人物")} {spent}</span></div></div>
-    <div className="daily-grant"><div><strong>{t("每天一点，给想象力加戏。")}</strong><p>{t("每日首次访问自动领取 10 通宝，以北京时间自然日演示。")}</p></div><button className="button button-outline button-small" disabled={claimed} onClick={() => { try { ensureDemoDailyCoins(); notify("今日 10 通宝已记入本机流水。"); } catch (issue) { notify(issue instanceof Error ? issue.message : "领取失败，请重试。"); } }}>{claimed ? t("今日已领取 10 通宝") : t("领取今日 10 通宝")}</button></div>
-    <h2 className="subsection-title">{t("通宝流水 ")}<span>{t("仅本人可见 · 本机演示")}</span></h2>
+    <PersonalHeading title={t("我的元宝")} subtitle={t("天圆地方，一枚元宝，一份欣赏。")} /><ContentNotice />
+    <div className="wallet-hero"><Icon name="coin" size={48} className="wallet-coin" /><span>{t("模拟余额")}</span><h2>{walletBalance(state, user.handle)}<small>{t("元宝")}</small></h2><div><span>{t("累计领取 ")}{received}</span><Link href="/">{t("去赠送贴主")}<Icon name="arrow" size={16} /></Link></div><div className="wallet-totals"><span>{t("收到赠送")} {giftsReceived}</span><span>{t("赠予贴主")} {giftsSent}</span><span>{t("支持人物")} {spent}</span></div></div>
+    <div className="daily-grant"><div><strong>{t("每天一点，给想象力加戏。")}</strong><p>{t("每日首次访问自动领取 10 元宝，以北京时间自然日演示。")}</p></div><button className="button button-outline button-small" disabled={claimed} onClick={() => { try { ensureDemoDailyCoins(); notify("今日 10 元宝已记入本机流水。"); } catch (issue) { notify(issue instanceof Error ? issue.message : "领取失败，请重试。"); } }}>{claimed ? t("今日已领取 10 元宝") : t("领取今日 10 元宝")}</button></div>
+    <h2 className="subsection-title">{t("元宝流水 ")}<span>{t("仅本人可见 · 本机演示")}</span></h2>
     <div className="wallet-ledger">{entries.slice(0, limit).map((item) => {
       const delta = transactionDelta(item, user.handle);
       const incoming = delta > 0;
       const title = item.kind === "grant" ? t("每日领取") : item.kind === "tip" ? t(`投给${findPerson(item.personId!)?.name}`) : incoming ? t(`收到 @${item.handle} 的赠送`) : t(`赠予 @${item.recipientHandle}`);
       return <div className="ledger-row" key={item.id}><span className={`ledger-symbol ${item.kind}`}><Icon name="coin" size={22} /></span><div><strong>{title}</strong><small>{t(formatPostTime(item.createdAt, updatedAt))} · {item.day}</small>{item.kind === "gift" && (state.posts.some((post) => post.id === item.postId) ? <Link href={`/posts/${item.postId}`}>{t("查看赠送帖子")} →</Link> : <small>{t("原帖已删除，流水保留")}</small>)}</div><b className={incoming ? "income" : "outgoing"}>{incoming ? "+" : "−"}{item.amount}</b></div>;
-    })}{!entries.length && <p className="comments-empty">{t("还没有流水，领取今天的第一份通宝吧。")}</p>}</div>
+    })}{!entries.length && <p className="comments-empty">{t("还没有流水，领取今天的第一份元宝吧。")}</p>}</div>
     {entries.length > limit && <button className="load-more-button" onClick={() => setLimit(limit + 15)}>{t("查看更多流水")}</button>}
-    <p className="section-note">{t("通宝无现实价值，可支持人物或赠送贴主，不支持购买或提现。当前余额与赠送仅为本机演示。")}</p>
+    <p className="section-note">{t("元宝无现实价值，可支持人物或赠送贴主，不支持购买或提现。当前余额与赠送仅为本机演示。")}</p>
   </section>;
 }
 

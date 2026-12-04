@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-12-04",
   "runtime": "Next.js production / isolated PostgreSQL / two instances / restricted application role",
   "scenarios": 32,
   "results": [
@@ -36,11 +36,11 @@
       "passed": true
     },
     {
-      "name": "concurrent daily claims across instances grant exactly ten for Beijing date",
+      "name": "concurrent daily claims across instances grant exactly twenty for Beijing date",
       "passed": true
     },
     {
-      "name": "concurrent 8+8 spending from ten allows one success and preserves two",
+      "name": "concurrent 18+18 spending from twenty allows one success and preserves two",
       "passed": true
     },
     {
